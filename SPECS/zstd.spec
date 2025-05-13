@@ -33,8 +33,8 @@
 %bcond_with gtest
 
 Name:           zstd
-Version:        1.5.1
-Release:        2%{?dist}
+Version:        1.5.5
+Release:        1%{?dist}
 Summary:        Zstd compression library
 
 License:        BSD and GPLv2
@@ -42,7 +42,6 @@ URL:            https://github.com/facebook/zstd
 Source0:        https://github.com/facebook/zstd/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 Patch1:         pzstd.1.patch
-Patch2:         enable-CET.patch
 
 BuildRequires:  make
 BuildRequires:  gcc
@@ -93,7 +92,6 @@ find -name .gitignore -delete
 %if %{with pzstd}
 %patch1 -p1
 %endif
-%patch2 -p1
 
 %build
 export CFLAGS="$RPM_OPT_FLAGS"
@@ -163,6 +161,10 @@ install -D -m644 programs/%{name}.1 %{buildroot}%{_mandir}/man1/p%{name}.1
 %ldconfig_scriptlets -n lib%{name}
 
 %changelog
+* Fri Nov 01 2024 Jakub Martisko <jamartis@redhat.com> - 1.5.5-1
+- Rebase to 1.5.5
+  Resolves: RHEL-62221
+
 * Mon Feb 07 2022 Jakub Martisko <jamartis@redhat.com> - 1.5.1-2
 - Add some basic gating tests
   Resolves: rhbz#2050272
