@@ -18,7 +18,7 @@
 
 Name:           zstd
 Version:        1.5.5
-Release:        9%{?dist}
+Release:        9%{?dist}.1
 Summary:        Zstd compression library
 
 License:        BSD-3-Clause AND GPL-2.0-only
@@ -27,6 +27,8 @@ Source0:        https://github.com/facebook/zstd/archive/v%{version}.tar.gz#/%{n
 
 Patch1:         pzstd.1.patch
 Patch2:         bti.patch
+#Provided by Davide Cavalca <dcavalca@centosproject.org>
+Patch3:	        CVE-2026-124851.patch
 
 BuildRequires:  make
 BuildRequires:  gcc %{?with_gtest:gtest-devel}
@@ -76,6 +78,7 @@ find -name .gitignore -delete
 %endif
 
 %patch2 -p1
+%patch3 -p1
 
 %build
 export CFLAGS="$RPM_OPT_FLAGS"
@@ -143,6 +146,11 @@ install -D -m644 programs/%{name}.1 %{buildroot}%{_mandir}/man1/p%{name}.1
 %ldconfig_scriptlets -n lib%{name}
 
 %changelog
+* Mon Nov 30 2026 Jakub Martisko <jamartis@redhat.com> - 1.5.5-9.1
+- Fix Provided by Davide Cavalca <dcavalca@centosproject.org>
+- Fix stale literal leaks after output buffer wraps
+Resolves: CVE-2026-124851
+
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.5.5-9
 - Bump release for October 2024 mass rebuild:
   Resolves: RHEL-64018
